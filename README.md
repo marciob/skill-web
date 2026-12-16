@@ -1,6 +1,6 @@
 # Web skill
 
-An agent skill that gives Claude Code and Codex one command for web search and page reading through **twelve providers**, with automatic fallback.
+An agent skill that gives Claude Code, Codex and Antigravity (`agy`) one command for web search and page reading through **twelve providers**, with automatic fallback.
 
 Firecrawl-style APIs each have a free tier. Alone, each tier is small. Together, they give a large free volume. This skill puts them behind one script: when one provider fails, runs out of credits or returns a block page, the script tries the next one.
 
@@ -35,7 +35,7 @@ Requirements: [uv](https://docs.astral.sh/uv/). The script declares its own Pyth
 ```bash
 git clone https://github.com/marciob/skill-web.git
 cd skill-web
-bash scripts/install-local.sh --claude   # or --codex
+bash scripts/install-local.sh --claude   # or --codex, or --agents for Antigravity (~/.agents/skills)
 cp .env.example ~/.env                   # if you do not have ~/.env yet; else append the lines
 ```
 
