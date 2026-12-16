@@ -1,0 +1,16 @@
+# Usage logs (contain the URLs and queries you looked up)
+logs/
+*.jsonl
+
+# Keys
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS
+.DS_Store
