@@ -27,7 +27,7 @@ uv run ~/.claude/skills/web/web.py providers
 
 | Provider | search | read | Strong point |
 |---|---|---|---|
-| keenable | yes | yes | 100,000 free requests, fast |
+| keenable | yes | yes | 100,000 free requests each month, fast |
 | you | yes | yes | fast, cheap page contents |
 | linkup | yes | yes | search and fetch, `--render` for JavaScript pages |
 | zenrows | - | yes | cheap reader, `--render` and `--unblock` for hard sites |
@@ -37,7 +37,7 @@ uv run ~/.claude/skills/web/web.py providers
 | tavily | yes | yes | 1,000 free credits each month |
 | jina | yes | yes | fast page reader, free tokens |
 | firecrawl | yes | yes | reliable reader, but the most expensive |
-| context | - | yes | 1 credit per page or PDF |
+| context | yes | yes | 1 credit per search, page or PDF |
 | scrapfly | - | yes | blocked sites (`--unblock`), JavaScript pages (`--render`) |
 
 ## Search the web

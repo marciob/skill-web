@@ -6,20 +6,22 @@ Firecrawl-style APIs each have a free tier. Alone, each tier is small. Together,
 
 | Provider | Search | Read | Free tier / cost |
 |---|---|---|---|
-| [Keenable](https://keenable.ai) | yes | yes | 100,000 free requests |
-| [You.com](https://you.com/api) | yes | yes | $10 free credit |
-| [Linkup](https://linkup.so) | yes | yes | $20 free credit, `--render` for JavaScript pages |
+| [Keenable](https://keenable.ai) | yes | yes | 100,000 free requests each month |
+| [You.com](https://you.com/api) | yes | yes | $100 free credit for new accounts |
+| [Linkup](https://linkup.so) | yes | yes | $20 free each month with a work email, `--render` for JavaScript pages |
 | [Parallel](https://parallel.ai) | yes | yes | cheap, good search excerpts |
 | [Exa](https://exa.ai) | yes | yes | cheap page contents, finds official sources |
 | [Tavily](https://tavily.com) | yes | yes | 1,000 free credits each month |
-| [Jina Reader](https://jina.ai/reader) | yes | yes | free tokens on a new key |
-| [Firecrawl](https://firecrawl.dev) | yes | yes | reliable, the most expensive |
-| [Context.dev](https://context.dev) | - | yes | 1 credit per page or PDF |
-| [ZenRows](https://zenrows.com) | - | yes | 5,000 free each month, anti-bot with `--unblock` |
+| [Jina Reader](https://jina.ai/reader) | yes | yes | 10M free tokens on a new key (non-commercial) |
+| [Context.dev](https://context.dev) | yes | yes | 1 credit per search, page or PDF |
+| [Firecrawl](https://firecrawl.dev) | yes | yes | 1,000 free credits each month, then the most expensive |
+| [ZenRows](https://zenrows.com) | - | yes | 5,000 free credits each month, anti-bot with `--unblock` |
 | [Crawl4AI](https://github.com/unclecode/crawl4ai) | - | yes | free, runs a local browser, no key |
 | [Scrapfly](https://scrapfly.io) | - | yes | hard sites, `--unblock` and `--render` |
 
-Free tiers change often. Check each provider's pricing page.
+"Search" and "Read" show what this skill uses. ZenRows also sells a separate Google SERP product, which this skill does not use. Crawl4AI and Scrapfly have no web search: Crawl4AI is a crawler, and Scrapfly search only queries pages from your own crawls.
+
+Free tiers change often (checked in December 2026). Check each provider's pricing page.
 
 ## How it works
 

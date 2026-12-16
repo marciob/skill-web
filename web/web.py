@@ -50,7 +50,7 @@ KEYS = {
 
 # Default order: cheapest and most reliable first. Change it here.
 DEFAULT_ORDER = {
-    "search": ["keenable", "parallel", "exa", "you", "linkup", "tavily", "jina", "firecrawl"],
+    "search": ["keenable", "parallel", "exa", "you", "linkup", "tavily", "jina", "context", "firecrawl"],
     "read": ["keenable", "jina", "you", "tavily", "linkup", "context", "exa", "parallel",
              "zenrows", "crawl4ai", "firecrawl", "scrapfly"],
 }
@@ -58,14 +58,14 @@ DEFAULT_ORDER = {
 COST_NOTE = {
     "exa": "search ~$0.007, contents ~$0.001/page",
     "tavily": "1 credit/search, 1 credit per 5 extracted pages (1,000 free/month)",
-    "jina": "billed by output tokens (free tokens on the key)",
+    "jina": "billed by output tokens (10M free tokens on a new key, non-commercial)",
     "parallel": "~$0.001-0.005 per search or extract",
-    "firecrawl": "1 credit/page, 2 credits/search",
-    "context": "1 credit/page or PDF",
+    "firecrawl": "1 credit/page, 2 credits/search (1,000 free credits each month)",
+    "context": "1 credit/search, page or PDF",
     "scrapfly": "1 credit/page, +5 with --render, much more with --unblock",
-    "linkup": "~$0.005/search, fetch per page ($20 free)",
-    "keenable": "~$0.004 per search or fetch (100k free requests)",
-    "you": "~$0.005/search, ~$0.001/page ($10 free)",
+    "linkup": "~$0.005/search, fetch per page ($20 free each month with a work email)",
+    "keenable": "~$0.004 per search or fetch (100k free requests each month)",
+    "you": "~$0.005/search, ~$0.001/page ($100 free credit for new accounts)",
     "zenrows": "~$0.001/page, more with --render or --unblock (5,000 free/month)",
     "crawl4ai": "free, runs a local browser (slow on first run)",
 }
@@ -163,6 +163,16 @@ def s_firecrawl(q, n):
             for r in web], f"{j.get('creditsUsed')} credits"
 
 
+def s_context(q, n):
+    j = check(http("POST", "https://api.context.dev/v1/web/search",
+                   headers={"Authorization": f"Bearer {key('context')}"},
+                   json={"query": q, "numResults": max(10, min(n, 100))}))
+    km = j.get("key_metadata") or {}
+    items = [{"title": r.get("title"), "url": r.get("url"), "snippet": r.get("description")}
+             for r in (j.get("results") or [])[:n]]
+    return items, f"{km.get('credits_consumed')} credit(s), {km.get('credits_remaining')} left"
+
+
 def s_linkup(q, n):
     j = check(http("POST", "https://api.linkup.so/v1/search",
                    headers={"Authorization": f"Bearer {key('linkup')}"},
@@ -206,7 +216,8 @@ def _parallel_usage(j):
 
 
 SEARCH = {"exa": s_exa, "tavily": s_tavily, "jina": s_jina, "parallel": s_parallel,
-          "firecrawl": s_firecrawl, "linkup": s_linkup, "keenable": s_keenable, "you": s_you}
+          "firecrawl": s_firecrawl, "linkup": s_linkup, "keenable": s_keenable, "you": s_you,
+          "context": s_context}
 
 
 # ---------- read adapters: return (title, markdown), cost ----------
